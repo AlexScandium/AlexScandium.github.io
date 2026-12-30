@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light" data-contrast="default" data-text="default">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="titleBabaoo">Babaoo — Alexandre Raumel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css?v=31" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var dark =
+            stored === "dark" ||
+            (stored !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      (function () {
+        try {
+          if (
+            sessionStorage.getItem("page-transition") === "1" &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            !("onpagereveal" in window)
+          ) {
+            document.documentElement.classList.add("page-enter");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#contenu" data-i18n="skip">Aller au contenu</a>
+    <nav class="page-dots" data-page-dots aria-label="Sur cette page" hidden></nav>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <strong>Alexandre Raumel</strong>
+          <small data-i18n="brandRole">Gameplay programmer — Game feel, 3C & UX</small>
+        </a>
+        <nav class="nav" data-i18n-aria="navMain" aria-label="Principal">
+          <a href="projets.html" aria-current="page" data-i18n="navWork">Projets</a>
+          <a href="enseignement.html" data-i18n="navTeach">Enseignement</a>
+          <a href="about.html" data-i18n="navAbout">À propos</a>
+          <a href="index.html#contact" data-i18n="navContact">Contact</a>
+        </nav>
+        <div class="header-tools">
+          <button
+            type="button"
+            class="tool-btn"
+            data-lang-toggle
+            aria-expanded="false"
+            aria-controls="lang-panel"
+          >
+            FR
+          </button>
+          <button
+            type="button"
+            class="tool-btn"
+            data-prefs-toggle
+            aria-expanded="false"
+            aria-controls="prefs"
+            data-i18n="prefs"
+          >
+            Préférences
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="popover" id="lang-panel" data-lang-panel hidden>
+      <button type="button" class="tool-btn" data-lang-set="fr" aria-pressed="true">Français</button>
+      <button type="button" class="tool-btn" data-lang-set="en" aria-pressed="false">English</button>
+    </div>
+    <div class="popover prefs-popover" id="prefs" data-prefs hidden>
+      <button type="button" class="pref-toggle" data-theme-toggle aria-pressed="false">
+        <span class="pref-icon" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 3v2.2M12 18.8V21M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M3 12h2.2M18.8 12H21M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M16.5 13.2A6.4 6.4 0 0 1 10.8 4.8 7 7 0 1 0 19.2 14a6.3 6.3 0 0 1-2.7-.8Z" />
+          </svg>
+        </span>
+        <span data-theme-label data-i18n="themeDark">Sombre</span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="pref-toggle" data-contrast-toggle aria-pressed="false">
+        <span data-i18n="contrast">Contraste</span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="pref-toggle" data-text-toggle aria-pressed="false">
+        <span class="pref-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <text x="1" y="16" fill="currentColor" font-size="9" font-family="Atkinson Hyperlegible Next, sans-serif" font-weight="600">A</text>
+            <text x="11" y="18" fill="currentColor" font-size="14" font-family="Atkinson Hyperlegible Next, sans-serif" font-weight="600">A</text>
+          </svg>
+        </span>
+        <span data-i18n="text">Texte</span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+    </div>
+    <main id="contenu" class="wrap page">
+      <a class="back-projects" href="projets.html" data-back>
+        <span aria-hidden="true">←</span>
+        <span data-i18n="back">Retour</span>
+      </a>
+      <p class="page-kicker" data-i18n="babaooKicker">2023–2024 · Unity · sorti fin 2023</p>
+      <h1 id="apercu" data-spot="Babaoo">Babaoo</h1>
+      <p class="meta" data-i18n="babaooMeta">
+        Technical Game Designer · Level designer · Programmeur Gameplay
+      </p>
+      <p class="lede" data-i18n="babaooLede">Le cadre fait le récit.</p>
+
+      <figure class="fiche-hero">
+        <img
+          src="img/babaoo/1714640169_SplashArt.png"
+          alt="Visuel clé de Babaoo : personnages du Cerveau Monde dans un paysage enneigé, avec le logo du jeu."
+          data-i18n-alt="babaooHeroAlt"
+          width="1000"
+          height="563"
+        />
+      </figure>
+
+      <section class="fiche-media" id="bande-annonce" data-spot="Bande-annonce" data-i18n-spot="ficheTrailer">
+        <h2 data-i18n="ficheTrailer">Bande-annonce</h2>
+        <div class="video-embed">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/3dtjuLp8E7Q"
+            title="Bande-annonce de Babaoo"
+            data-i18n-title="babaooTrailerTitle"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+        <p class="media-note">
+          <a href="https://youtu.be/3dtjuLp8E7Q" data-i18n="watchYoutube">Voir la vidéo sur YouTube</a>
+        </p>
+      </section>
+
+      <article class="fiche">
+        <section id="jeu" data-spot="Le jeu" data-i18n-spot="ficheGame">
+          <h2 data-i18n="ficheGame">Le jeu</h2>
+          <p data-i18n="babaooGame">
+            Babaoo est une aventure neuroéducative dans le Cerveau-Monde. L’enfant explore, croise
+            les Distracteurs, travaille l’attention. Pas de leçon frontale : l’histoire, les
+            personnages et le cadre portent le propos.
+          </p>
+        </section>
+        <section id="probleme" data-spot="Le problème" data-i18n-spot="ficheProblem">
+          <h2 data-i18n="ficheProblem">Le problème</h2>
+          <p data-i18n="babaooProblem">
+            Public enfant, attention fragile. Un niveau mal lu, une scène trop scolaire, une caméra
+            trop spectaculaire, un mini-jeu mal réglé : l’enfant décroche. Il fallait concevoir
+            l’exploration, mettre en scène, et régler, sous contraintes fortes.
+          </p>
+        </section>
+        <section id="decisions" data-spot="Décisions" data-i18n-spot="ficheDecisions">
+          <h2 data-i18n="ficheDecisions">Décisions</h2>
+          <ol>
+            <li>
+              <strong data-i18n="babaooD1t">Démarrage.</strong><span data-i18n="babaooD1"> L’enfant découvre d’abord le Cerveau-Monde, puis voit les Distracteurs arriver sous forme de singes malicieux. Il devait comprendre petit à petit qu’il est dans son cerveau, ou dans une représentation symbolique. La mise en scène garde le focus sur l’élément principal, pour le mettre plus en valeur.</span>
+            </li>
+            <li>
+              <strong data-i18n="babaooD2t">Recherche de pièces dans le décor.</strong><span data-i18n="babaooD2"> L’enfant cherche des pièces dans le décor. Il devait comprendre que c’était ce qui avait disparu de la machine. La machine devait être bien montrée. Les pièces à chercher ne devaient pas être montrées tout de suite.</span>
+            </li>
+            <li>
+              <strong data-i18n="babaooD3t">Rencontre de l’inventeur.</strong><span data-i18n="babaooD3"> L’enfant rencontre l’inventeur au moment où sa machine volante s’écrase. La mise en scène du crash devait être explicite et impressionnante.</span>
+            </li>
+          </ol>
+          <p data-i18n="babaooFocus">
+            Dans ces mises en scène, le focus reste sur l’élément principal, pour le mettre plus en
+            valeur.
+          </p>
+          <p data-i18n="babaooCam">
+            L’enfant devait comprendre ce qu’il avait à faire. La caméra ne devait pas être trop
+            restreinte, pour ne pas réduire le sentiment de liberté et d’exploration.
+          </p>
+          <p data-i18n="babaooCut">
+            Chaque élément majeur avait une introduction par la caméra, avec une cutscene dédiée.
+          </p>
+        </section>
+        <section id="missions" data-spot="Ce que j’ai fait" data-i18n-spot="ficheDid">
+          <h2 data-i18n="ficheDid">Ce que j’ai fait</h2>
+          <p data-i18n="babaooDid">
+            Level design. Mise en scène. Conception des niveaux du mode Aventure. Réglages, surtout
+            caméra, plus les paramètres gameplay des mini-jeux du mode Aventure. Système de caméra
+            pour raconter et exprimer sous contrainte.
+          </p>
+        </section>
+        <section id="equipe" data-spot="Ce que je n’ai pas fait seul" data-i18n-spot="ficheTeam">
+          <h2 data-i18n="ficheTeam">Ce que je n’ai pas fait seul</h2>
+          <p data-i18n="babaooTeam">
+            Le produit entier, l’art, le contenu scientifique. Moi : Technical Game Designer, Level
+            designer et Programmeur Gameplay sur ces missions.
+          </p>
+        </section>
+        <details class="tech">
+          <summary data-i18n="ficheTech">Technique</summary>
+          <p data-i18n="babaooTech">Unity · mode Aventure · level design · mise en scène · caméra · paramètres des mini-jeux.</p>
+        </details>
+        <div class="fiche-actions">
+          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.babaoo.game&hl=fr">Google Play</a>
+          <a class="btn btn-ghost" href="https://apps.apple.com/fr/app/babaoo-ma%C3%AEtrise-ton-attention/id6450890750">App Store</a>
+          <a class="back-projects" href="projets.html" data-back>
+            <span aria-hidden="true">←</span>
+            <span data-i18n="back">Retour</span>
+          </a>
+        </div>
+      </article>
+
+      <section class="fiche-media fiche-media-end" id="captures" data-spot="Captures" data-i18n-spot="ficheCaptures">
+        <h2 data-i18n="ficheCaptures">Captures</h2>
+        <p data-i18n="babaooCapturesNote">
+          Captures publiques. Elles ne montrent pas le démarrage, la recherche de pièces, ni la
+          rencontre de l’inventeur.
+        </p>
+        <div class="fiche-gallery">
+          <figure class="is-wide">
+            <img
+              src="img/babaoo/6ada2e289e5cd720bdee7f70_Inhibitory-and-impulsivity-management-in-Babaoo_9_11zon.webp"
+              alt="Village enneigé : un enfant, un personnage soleil au premier plan, des cibles."
+              data-i18n-alt="babaooAlt1"
+              width="843"
+              height="474"
+            />
+            <figcaption data-i18n="babaooCap1">
+              Village enneigé : un enfant, un personnage soleil au premier plan, des cibles.
+            </figcaption>
+          </figure>
+          <figure class="is-wide">
+            <img
+              src="img/babaoo/69834be3e6b068847204215f_distractionv21.webp"
+              alt="Personnages étoilés et une créature rouge dans un décor de village."
+              data-i18n-alt="babaooAlt2"
+              width="1061"
+              height="474"
+            />
+            <figcaption data-i18n="babaooCap2">
+              Personnages étoilés et une créature rouge dans un décor de village.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="img/babaoo/69834be347fa0fb8a5a79806_jeu-de-confrontation.webp"
+              alt="Personnage au bouclier face à deux créatures, interface de jeu."
+              data-i18n-alt="babaooAlt3"
+              width="401"
+              height="301"
+            />
+            <figcaption data-i18n="babaooCap3">
+              Personnage au bouclier face à deux créatures, interface de jeu.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="img/babaoo/69834be3988a0d4bd5bafa98_jeu-reflexes-cognitifs.webp"
+              alt="Vue de dessus : trou central, formes, score et chronomètre."
+              data-i18n-alt="babaooAlt4"
+              width="401"
+              height="301"
+            />
+            <figcaption data-i18n="babaooCap4">
+              Vue de dessus : trou central, formes, score et chronomètre.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+    <script src="js/main.js?v=16"></script>
+  </body>
+</html>

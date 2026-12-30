@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light" data-contrast="default" data-text="default">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="titleProjects">Mes projets — Alexandre Raumel</title>
+    <meta
+      name="description"
+      data-i18n-content="metaProjects"
+      content="Les quatre projets d’Alexandre Raumel : Scent of Sorrow, Babaoo, City Tour Game, Francis & Co."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css?v=31" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var dark =
+            stored === "dark" ||
+            (stored !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      (function () {
+        try {
+          if (
+            sessionStorage.getItem("page-transition") === "1" &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            !("onpagereveal" in window)
+          ) {
+            document.documentElement.classList.add("page-enter");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#contenu" data-i18n="skip">Aller au contenu</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <strong>Alexandre Raumel</strong>
+          <small data-i18n="brandRole">Gameplay programmer — Game feel, 3C & UX</small>
+        </a>
+        <nav class="nav" data-i18n-aria="navMain" aria-label="Principal">
+          <a href="projets.html" aria-current="page" data-i18n="navWork">Projets</a>
+          <a href="enseignement.html" data-i18n="navTeach">Enseignement</a>
+          <a href="about.html" data-i18n="navAbout">À propos</a>
+          <a href="index.html#contact" data-i18n="navContact">Contact</a>
+        </nav>
+        <div class="header-tools">
+          <button
+            type="button"
+            class="tool-btn"
+            data-lang-toggle
+            aria-expanded="false"
+            aria-controls="lang-panel"
+          >
+            FR
+          </button>
+          <button
+            type="button"
+            class="tool-btn"
+            data-prefs-toggle
+            aria-expanded="false"
+            aria-controls="prefs"
+            data-i18n="prefs"
+          >
+            Préférences
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="popover" id="lang-panel" data-lang-panel hidden>
+      <button type="button" class="tool-btn" data-lang-set="fr" aria-pressed="true">Français</button>
+      <button type="button" class="tool-btn" data-lang-set="en" aria-pressed="false">English</button>
+    </div>
+    <div class="popover prefs-popover" id="prefs" data-prefs hidden>
+      <button type="button" class="pref-toggle" data-theme-toggle aria-pressed="false">
+        <span class="pref-icon" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 3v2.2M12 18.8V21M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M3 12h2.2M18.8 12H21M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M16.5 13.2A6.4 6.4 0 0 1 10.8 4.8 7 7 0 1 0 19.2 14a6.3 6.3 0 0 1-2.7-.8Z" />
+          </svg>
+        </span>
+        <span data-theme-label data-i18n="themeDark">Sombre</span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="pref-toggle" data-contrast-toggle aria-pressed="false">
+        <span data-i18n="contrast">Contraste</span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="pref-toggle" data-text-toggle aria-pressed="false">
+        <span class="pref-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <text x="1" y="16" fill="currentColor" font-size="9" font-family="Atkinson Hyperlegible Next, sans-serif" font-weight="600">A</text>
+            <text x="11" y="18" fill="currentColor" font-size="14" font-family="Atkinson Hyperlegible Next, sans-serif" font-weight="600">A</text>
+          </svg>
+        </span>
+        <span data-i18n="text">Texte</span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+    </div>
+    <main id="contenu" class="wrap page">
+      <p class="page-kicker" data-i18n="workTitle">Projets</p>
+      <h1 data-i18n="projectsH1">Mes projets</h1>
+      <p class="lede" data-i18n="projectsLede">Quatre preuves. Un même métier.</p>
+      <div class="section-head">
+        <div class="order-toggle" role="group" data-i18n-aria="orderLabel" aria-label="Ordre des projets">
+          <button type="button" data-order="signature" aria-pressed="true" data-i18n="orderSignature">
+            Signature
+          </button>
+          <button type="button" data-order="chrono" aria-pressed="false" data-i18n="orderChrono">
+            Chronologique
+          </button>
+        </div>
+      </div>
+      <ol class="timeline" data-i18n-aria="timelineLabel" aria-label="Ordre de production">
+        <li><span>2021</span> <strong>Francis</strong></li>
+        <li><span>2022</span> <strong>Scent</strong></li>
+        <li><span>2023–24</span> <strong>Babaoo</strong></li>
+        <li><span>2025–26</span> <strong>City Tour</strong></li>
+      </ol>
+      <div class="cards" data-project-list></div>
+    </main>
+    <script src="js/main.js?v=16"></script>
+  </body>
+</html>

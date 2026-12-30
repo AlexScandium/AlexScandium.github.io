@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light" data-contrast="default" data-text="default">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="titleCity">City Tour Game — Alexandre Raumel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css?v=31" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var dark =
+            stored === "dark" ||
+            (stored !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      (function () {
+        try {
+          if (
+            sessionStorage.getItem("page-transition") === "1" &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            !("onpagereveal" in window)
+          ) {
+            document.documentElement.classList.add("page-enter");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#contenu" data-i18n="skip">Aller au contenu</a>
+    <nav class="page-dots" data-page-dots aria-label="Sur cette page" hidden></nav>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <strong>Alexandre Raumel</strong>
+          <small data-i18n="brandRole">Gameplay programmer — Game feel, 3C & UX</small>
+        </a>
+        <nav class="nav" data-i18n-aria="navMain" aria-label="Principal">
+          <a href="projets.html" aria-current="page" data-i18n="navWork">Projets</a>
+          <a href="enseignement.html" data-i18n="navTeach">Enseignement</a>
+          <a href="about.html" data-i18n="navAbout">À propos</a>
+          <a href="index.html#contact" data-i18n="navContact">Contact</a>
+        </nav>
+        <div class="header-tools">
+          <button
+            type="button"
+            class="tool-btn"
+            data-lang-toggle
+            aria-expanded="false"
+            aria-controls="lang-panel"
+          >
+            FR
+          </button>
+          <button
+            type="button"
+            class="tool-btn"
+            data-prefs-toggle
+            aria-expanded="false"
+            aria-controls="prefs"
+            data-i18n="prefs"
+          >
+            Préférences
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="popover" id="lang-panel" data-lang-panel hidden>
+      <button type="button" class="tool-btn" data-lang-set="fr" aria-pressed="true">Français</button>
+      <button type="button" class="tool-btn" data-lang-set="en" aria-pressed="false">English</button>
+    </div>
+    <div class="popover prefs-popover" id="prefs" data-prefs hidden>
+      <button type="button" class="pref-toggle" data-theme-toggle aria-pressed="false">
+        <span class="pref-icon" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 3v2.2M12 18.8V21M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M3 12h2.2M18.8 12H21M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M16.5 13.2A6.4 6.4 0 0 1 10.8 4.8 7 7 0 1 0 19.2 14a6.3 6.3 0 0 1-2.7-.8Z" />
+          </svg>
+        </span>
+        <span data-theme-label data-i18n="themeDark">Sombre</span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="pref-toggle" data-contrast-toggle aria-pressed="false">
+        <span data-i18n="contrast">Contraste</span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="pref-toggle" data-text-toggle aria-pressed="false">
+        <span class="pref-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <text x="1" y="16" fill="currentColor" font-size="9" font-family="Atkinson Hyperlegible Next, sans-serif" font-weight="600">A</text>
+            <text x="11" y="18" fill="currentColor" font-size="14" font-family="Atkinson Hyperlegible Next, sans-serif" font-weight="600">A</text>
+          </svg>
+        </span>
+        <span data-i18n="text">Texte</span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+    </div>
+    <main id="contenu" class="wrap page">
+      <a class="back-projects" href="projets.html" data-back>
+        <span aria-hidden="true">←</span>
+        <span data-i18n="back">Retour</span>
+      </a>
+      <p class="page-kicker" data-i18n="cityKicker">2025–2026 · Unity · iOS / Android · sorti fin juin 2026</p>
+      <h1 id="apercu" data-spot="City Tour Game">City Tour Game</h1>
+      <p class="meta" data-i18n="cityMeta">
+        Lead développeur · mission solo · première mission freelance · Noviaquest
+      </p>
+      <p class="lede" data-i18n="cityLede">Shippé seul : la ville comme niveau, jusqu’aux stores.</p>
+
+      <figure class="fiche-hero">
+        <img
+          src="img/city-tour-game/c81f2a755_NICEPARCOURSEN1.png"
+          alt="Visuel City Tour Game : Marcel et deux personnages sur la promenade de Nice, titre In Quest for Nice’s Secrets."
+          data-i18n-alt="cityHeroAlt"
+          width="2560"
+          height="1440"
+        />
+      </figure>
+
+      <article class="fiche">
+        <section id="jeu" data-spot="Le jeu" data-i18n-spot="ficheGame">
+          <h2 data-i18n="ficheGame">Le jeu</h2>
+          <p data-i18n="cityGame">
+            City Tour Game transforme la visite de Nice en parcours jouable. Guidé par Marcel, tu
+            marches, tu observes, tu résous. Géolocalisation, mini-jeux, réalité augmentée, contenus
+            courts. Environ 3 h, 10 étapes, 4,5 km. Le niveau, c’est la ville.
+          </p>
+        </section>
+        <section id="probleme" data-spot="Le problème" data-i18n-spot="ficheProblem">
+          <h2 data-i18n="ficheProblem">Le problème</h2>
+          <p data-i18n="cityProblem">
+            Livrer un produit réel, pas un prototype : GPS fiable dans la rue, carte lisible,
+            mini-jeux qui tiennent sur téléphone, parcours duplicables, puis deux stores. Apple
+            review plus longue et plus détaillée. Google plus simple, mais avec peu de place pour
+            expliquer. Or l’app se teste dehors, à Nice. Les testeurs Play n’y étaient pas.
+          </p>
+        </section>
+        <section id="decisions" data-spot="Décisions" data-i18n-spot="ficheDecisions">
+          <h2 data-i18n="ficheDecisions">Décisions</h2>
+          <ol>
+            <li>
+              <strong data-i18n="cityD1t">GPS + carte ArcGIS custom.</strong><span data-i18n="cityD1"> Le joueur doit savoir où aller, sans transformer la visite en lecture de plan.</span>
+            </li>
+            <li>
+              <strong data-i18n="cityD2t">Tous les mini-jeux.</strong><span data-i18n="cityD2"> Les étapes restent des jeux, pas une suite de quiz plaqués sur un guide.</span>
+            </li>
+            <li>
+              <strong data-i18n="cityD3t">Base de données pour dupliquer les parcours.</strong><span data-i18n="cityD3"> Un parcours n’est pas hardcodé : on peut en rejouer la structure ailleurs.</span>
+            </li>
+            <li>
+              <strong data-i18n="cityD4t">Ship sur les deux stores.</strong><span data-i18n="cityD4"> Instructions de test précises côté Google, parce que le reviewer ne peut pas jouer l’expérience dans la rue.</span>
+            </li>
+          </ol>
+        </section>
+        <section id="accessibilite" data-spot="UX / accessibilité" data-i18n-spot="ficheA11y">
+          <h2 data-i18n="ficheA11y">UX / accessibilité</h2>
+          <p data-i18n="cityA11y">
+            Dehors, le joueur marche avec le téléphone. Le GPS et la carte doivent rester lisibles en
+            mouvement. Le texte doit rester lisible en marchant. Les couleurs de l’app ont été revues
+            pour un fort ensoleillement. Si le GPS se perd, le joueur sait ce qu’il doit faire. Les
+            mini-jeux se jouent à une main, pour le grand public. L’app doit consommer le moins
+            possible : le GPS reste gourmand par nature.
+          </p>
+        </section>
+        <details class="tech">
+          <summary data-i18n="ficheTech">Technique</summary>
+          <p data-i18n="cityTech">
+            Unity · iOS / Android · GPS · ArcGIS · mini-jeux · réalité augmentée · base de parcours ·
+            soumission stores.
+          </p>
+          <p data-i18n="cityAr">
+            Réalité augmentée : conception et intégration, à partir des outils mobiles mis à
+            disposition.
+          </p>
+        </details>
+        <div class="fiche-actions">
+          <a class="btn btn-ghost" href="https://citytourgame.com/en" data-i18n="officialSite">Site officiel</a>
+          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.noviaquest.citytourgame&hl=fr">Google Play</a>
+          <a class="btn btn-ghost" href="https://apps.apple.com/fr/app/city-tour-game-nice/id6786619568">App Store</a>
+          <a class="back-projects" href="projets.html" data-back>
+            <span aria-hidden="true">←</span>
+            <span data-i18n="back">Retour</span>
+          </a>
+        </div>
+      </article>
+
+      <section class="fiche-media fiche-media-end" id="captures" data-spot="Captures" data-i18n-spot="ficheCaptures">
+        <h2 data-i18n="ficheCaptures">Captures</h2>
+        <div class="fiche-gallery-phones">
+          <figure>
+            <img
+              src="img/city-tour-game/splash-nice.webp"
+              alt="Affiche City Tour Game : À la quête des secrets de Nice, Marcel et les personnages devant la ville."
+              data-i18n-alt="cityAlt1"
+              width="682"
+              height="1440"
+            />
+          </figure>
+          <figure>
+            <img
+              src="img/city-tour-game/app-preview-en.png"
+              alt="Écran de jeu à Place Masséna : Marcel, dialogue, carnet, vidéos et bouton Play."
+              data-i18n-alt="cityAlt2"
+              width="346"
+              height="726"
+            />
+          </figure>
+          <figure>
+            <img
+              src="img/city-tour-game/map-vieux-nice.webp"
+              alt="Carte de Nice dans l’application, avec l’indication Direction le Vieux Nice."
+              data-i18n-alt="cityAlt3"
+              width="682"
+              height="1440"
+            />
+          </figure>
+          <figure>
+            <img
+              src="img/city-tour-game/store-gps.webp"
+              alt="Capture store : itinéraire GPS vers la prochaine étape, temps de marche et distance."
+              data-i18n-alt="cityAlt4"
+              width="230"
+              height="498"
+            />
+          </figure>
+          <figure>
+            <img
+              src="img/city-tour-game/store-promo.webp"
+              alt="Visuel store : téléphone City Tour Game devant la promenade, version française et anglaise."
+              data-i18n-alt="cityAlt5"
+              width="230"
+              height="498"
+            />
+          </figure>
+          <figure>
+            <img
+              src="img/city-tour-game/store-parcours.webp"
+              alt="Visuel store : carte des étapes, parcours dans Nice et activité durable."
+              data-i18n-alt="cityAlt6"
+              width="230"
+              height="498"
+            />
+          </figure>
+          <figure>
+            <img
+              src="img/city-tour-game/store-stats.webp"
+              alt="Visuel store : parcours géolocalisé, sites, mini-jeux, photos, vidéos et pépites culturelles."
+              data-i18n-alt="cityAlt7"
+              width="230"
+              height="498"
+            />
+          </figure>
+        </div>
+      </section>
+    </main>
+    <script src="js/main.js?v=16"></script>
+  </body>
+</html>

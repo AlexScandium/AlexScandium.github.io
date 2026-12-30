@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Placeholder Babaoo">
+  <rect width="1600" height="900" fill="#e8e4da"/>
+  <rect x="48" y="48" width="1504" height="804" fill="none" stroke="#8d5b12" stroke-width="2" stroke-dasharray="10 12"/>
+  <text x="800" y="430" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="42" font-weight="600" fill="#1a1a17">Babaoo</text>
+  <text x="800" y="490" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="22" fill="#8d5b12">Placeholder</text>
+</svg>
