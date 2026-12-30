@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light" data-contrast="default" data-text="default">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="titleScent">Scent of Sorrow — Alexandre Raumel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css?v=31" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var dark =
+            stored === "dark" ||
+            (stored !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      (function () {
+        try {
+          if (
+            sessionStorage.getItem("page-transition") === "1" &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            !("onpagereveal" in window)
+          ) {
+            document.documentElement.classList.add("page-enter");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#contenu" data-i18n="skip">Aller au contenu</a>
+    <nav class="page-dots" data-page-dots aria-label="Sur cette page" hidden></nav>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <strong>Alexandre Raumel</strong>
+          <small data-i18n="brandRole">Gameplay programmer — Game feel, 3C & UX</small>
+        </a>
+        <nav class="nav" data-i18n-aria="navMain" aria-label="Principal">
+          <a href="projets.html" aria-current="page" data-i18n="navWork">Projets</a>
+          <a href="enseignement.html" data-i18n="navTeach">Enseignement</a>
+          <a href="about.html" data-i18n="navAbout">À propos</a>
+          <a href="index.html#contact" data-i18n="navContact">Contact</a>
+        </nav>
+        <div class="header-tools">
+          <button
+            type="button"
+            class="tool-btn"
+            data-lang-toggle
+            aria-expanded="false"
+            aria-controls="lang-panel"
+          >
+            FR
+          </button>
+          <button
+            type="button"
+            class="tool-btn"
+            data-prefs-toggle
+            aria-expanded="false"
+            aria-controls="prefs"
+            data-i18n="prefs"
+          >
+            Préférences
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="popover" id="lang-panel" data-lang-panel hidden>
+      <button type="button" class="tool-btn" data-lang-set="fr" aria-pressed="true">Français</button>
+      <button type="button" class="tool-btn" data-lang-set="en" aria-pressed="false">English</button>
+    </div>
+    <div class="popover prefs-popover" id="prefs" data-prefs hidden>
+      <button type="button" class="pref-toggle" data-theme-toggle aria-pressed="false">
+        <span class="pref-icon" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 3v2.2M12 18.8V21M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M3 12h2.2M18.8 12H21M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M16.5 13.2A6.4 6.4 0 0 1 10.8 4.8 7 7 0 1 0 19.2 14a6.3 6.3 0 0 1-2.7-.8Z" />
+          </svg>
+        </span>
+        <span data-theme-label data-i18n="themeDark">Sombre</span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="pref-toggle" data-contrast-toggle aria-pressed="false">
+        <span data-i18n="contrast">Contraste</span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="pref-toggle" data-text-toggle aria-pressed="false">
+        <span class="pref-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <text x="1" y="16" fill="currentColor" font-size="9" font-family="Atkinson Hyperlegible Next, sans-serif" font-weight="600">A</text>
+            <text x="11" y="18" fill="currentColor" font-size="14" font-family="Atkinson Hyperlegible Next, sans-serif" font-weight="600">A</text>
+          </svg>
+        </span>
+        <span data-i18n="text">Texte</span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <main id="contenu" class="wrap page">
+      <a class="back-projects" href="projets.html" data-back>
+        <span aria-hidden="true">←</span>
+        <span data-i18n="back">Retour</span>
+      </a>
+      <p class="page-kicker" data-i18n="scentKicker">2022 · Unity · PC</p>
+      <h1 id="apercu" data-spot="Scent of Sorrow">Scent of Sorrow</h1>
+      <p class="meta" data-i18n="scentMeta">
+        Game design & programming · projet de fin d’études, un an, jouable sur itch · caméra liée
+        au déplacement (avec Alexis Perrault) · garant technique · mise en scène du déroulé
+        narratif
+      </p>
+      <p class="lede"><span data-i18n="scentLedeBefore">Faire </span><em data-i18n="scentLedeEm">être</em><span data-i18n="scentLedeAfter"> un chien abandonné : le corps d’abord, le récit ensuite.</span></p>
+
+      <figure class="fiche-hero">
+        <img
+          src="img/scent/8p2FOe.jpg"
+          alt="Visuel clé de Scent of Sorrow : silhouette d’un chien qui flaire, dans une forêt d’automne, avec le logo du jeu."
+          data-i18n-alt="scentHeroAlt"
+          width="1060"
+          height="176"
+        />
+      </figure>
+
+      <section class="fiche-media" id="bande-annonce" data-spot="Bande-annonce" data-i18n-spot="ficheTrailer">
+        <h2 data-i18n="ficheTrailer">Bande-annonce</h2>
+        <div class="video-embed">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/FtoTnEsHdJc"
+            title="Bande-annonce de Scent of Sorrow"
+            data-i18n-title="scentTrailerTitle"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+        <p class="media-note">
+          <a href="https://youtu.be/FtoTnEsHdJc" data-i18n="watchYoutube">Voir la vidéo sur YouTube</a>
+        </p>
+      </section>
+
+      <article class="fiche">
+        <section id="jeu" data-spot="Le jeu" data-i18n-spot="ficheGame">
+          <h2 data-i18n="ficheGame">Le jeu</h2>
+          <p data-i18n="scentGame">
+            Tu incarnes Lula, première personne. L’odorat sert à lire la forêt et à recoller des
+            fragments de mémoire. Le thème, c’est l’abandon — pas un discours, une situation.
+          </p>
+        </section>
+        <section id="probleme" data-spot="Le problème" data-i18n-spot="ficheProblem">
+          <h2 data-i18n="ficheProblem">Le problème</h2>
+          <p data-i18n="scentProblem1">
+            Confronter ce qu’est un chien à l’idée qu’on s’en fait. Les deux pèsent autant dans
+            l’offre. Trop coller au cliché : un costume. Trop coller au réel : ça ne « fait pas
+            chien », et ça génère un fort motion sickness. Le réalisme s’arrête où le joueur a mal.
+          </p>
+          <p data-i18n="scentProblem2">
+            Projet de fin d’études, un an, structuré comme un studio indé — le plus expérimental à
+            ce jour, parce que le cadre scolaire le permettait.
+          </p>
+        </section>
+        <section id="decisions" data-spot="Décisions" data-i18n-spot="ficheDecisions">
+          <h2 data-i18n="ficheDecisions">Décisions</h2>
+          <ol>
+            <li>
+              <strong data-i18n="scentD1t">Manette familière, corps animal.</strong><span data-i18n="scentD1"> Layout 3C lisible (move / look / run / jump / crawl). En dessous : tête ≠ corps. Le regard part avant le train. L’avant existe encore en marche arrière. La trajectoire courbe avec la masse.</span>
+            </li>
+            <li>
+              <strong data-i18n="scentD2t">Caméra = tête, liée au move</strong><span data-i18n="scentD2"> (avec Alexis). Le regard n’est pas collé après coup sur un CharacterController.</span>
+            </li>
+            <li>
+              <strong data-i18n="scentD3t">Staging de la quête.</strong><span data-i18n="scentD3"> Le récit arrive comme une mise en scène, pas comme un journal d’objectifs.</span>
+            </li>
+          </ol>
+        </section>
+        <section class="fiche-tdd" id="tdd" data-spot="Schémas TDD" data-i18n-spot="scentTddT">
+          <h2 data-i18n="scentTddT">Schémas TDD</h2>
+          <p data-i18n="scentTddLead">
+            Trois schémas du TDD : marche avant, marche arrière, rotation. Ils montrent tête ≠ corps.
+          </p>
+          <figure>
+            <img
+              src="img/scent/tdd-forward.png"
+              alt="Schéma TDD : marche avant. La tête part dans le regard, le corps suit, la trajectoire courbe."
+              data-i18n-alt="scentTddForwardAlt"
+              width="1305"
+              height="901"
+            />
+            <figcaption data-i18n="scentTddForward">
+              Marche avant : la tête part dans le regard, le corps suit, la trajectoire courbe.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="img/scent/tdd-backward.png"
+              alt="Schéma TDD : marche arrière. L’avant de la tête reste lisible, le déplacement va dans l’autre sens."
+              data-i18n-alt="scentTddBackAlt"
+              width="1297"
+              height="874"
+            />
+            <figcaption data-i18n="scentTddBack">
+              Marche arrière : l’avant de la tête reste lisible, le déplacement va dans l’autre sens.
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="img/scent/tdd-rotation.png"
+              alt="Schéma TDD : rotation. La tête tourne jusqu’à une rotation maximale, puis le corps suit."
+              data-i18n-alt="scentTddRotAlt"
+              width="1497"
+              height="976"
+            />
+            <figcaption data-i18n="scentTddRot">
+              Rotation : la tête tourne jusqu’à une rotation maximale, puis le corps suit.
+            </figcaption>
+          </figure>
+        </section>
+        <section id="equipe" data-spot="Ce que je n’ai pas fait seul" data-i18n-spot="ficheTeam">
+          <h2 data-i18n="ficheTeam">Ce que je n’ai pas fait seul</h2>
+          <p data-i18n="scentTeam">
+            Caméra / déplacement en binôme avec Alexis Perrault. Art, son, LD, le reste de la prog :
+            l’équipe. L’odorat et le contraste : décision d’équipe.
+          </p>
+        </section>
+        <details class="tech">
+          <summary data-i18n="ficheTech">Technique</summary>
+          <p data-i18n="scentTech">Unity · 3C FP · caméra-corps · events de staging · manette Xbox (schémas TDD).</p>
+        </details>
+        <div class="fiche-actions">
+          <a class="btn btn-ghost" href="https://isart-digital.itch.io/scentofsorrow" data-i18n="playItch">Jouer (itch.io)</a>
+          <a class="back-projects" href="projets.html" data-back>
+            <span aria-hidden="true">←</span>
+            <span data-i18n="back">Retour</span>
+          </a>
+        </div>
+      </article>
+
+      <section class="fiche-media fiche-media-end" id="captures" data-spot="Captures" data-i18n-spot="ficheCaptures">
+        <h2 data-i18n="ficheCaptures">Captures</h2>
+        <div class="fiche-gallery">
+          <figure>
+            <img
+              src="img/scent/r_GdFA.png"
+              alt="Vue à hauteur de chien : sentier forestier au crépuscule, clôture de bois, ciel violet et orangé."
+              data-i18n-alt="scentAlt1"
+              width="1080"
+              height="1080"
+            />
+          </figure>
+          <figure>
+            <img
+              src="img/scent/JBzgym.png"
+              alt="Vue à hauteur de chien : pont de bois au lever du soleil, forêt orange."
+              data-i18n-alt="scentAlt2"
+              width="1080"
+              height="1080"
+            />
+          </figure>
+          <figure>
+            <img
+              src="img/scent/cSCeVM.png"
+              alt="Vue à hauteur de chien : prairie fleurie au coucher du soleil, forêt rouge."
+              data-i18n-alt="scentAlt3"
+              width="1080"
+              height="1080"
+            />
+          </figure>
+          <figure>
+            <img
+              src="img/scent/VLLPvQ.png"
+              alt="Vue à hauteur de chien : clairière brumeuse, herbes hautes, une silhouette animale au loin."
+              data-i18n-alt="scentAlt4"
+              width="1080"
+              height="1080"
+            />
+          </figure>
+          <figure>
+            <img
+              src="img/scent/KrO6OS.png"
+              alt="Vue à hauteur de chien : voiture abandonnée dans la forêt, particules lumineuses d’odeur."
+              data-i18n-alt="scentAlt5"
+              width="1080"
+              height="1080"
+            />
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>
+          <a href="mailto:alexandre.raumel@gmail.com">alexandre.raumel@gmail.com</a>
+          ·
+          <a href="https://www.linkedin.com/in/alexandre-raumel">LinkedIn</a>
+        </p>
+      </div>
+    </footer>
+    <script src="js/main.js?v=16"></script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout>
+  <section class="max-w-4xl mx-auto px-6 py-12">
+    <h1 class="text-4xl font-extrabold text-violet-700 mb-2">Scent of Sorrow</h1>
+    <p class="text-gray-600 italic mb-8">
+      Projet étudiant (2022) – GameFeel Programmer, Game Designer – Unity, C#, FMOD
+    </p>
+
+    <!-- Galerie -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+      <img src="/assets/scent-of-sorrow/screen1.png" alt="Capture 1" class="rounded-lg shadow-md" />
+      <img src="/assets/scent-of-sorrow/screen2.png" alt="Capture 2" class="rounded-lg shadow-md" />
+      <img src="/assets/scent-of-sorrow/screen3.png" alt="Capture 3" class="rounded-lg shadow-md" />
+      <img src="/assets/scent-of-sorrow/screen4.png" alt="Capture 4" class="rounded-lg shadow-md" />
+      <img src="/assets/scent-of-sorrow/screen5.png" alt="Capture 5" class="rounded-lg shadow-md" />
+    </div>
+
+    <!-- Vidéo YouTube -->
+    <div class="aspect-w-16 aspect-h-9 mb-10">
+      <iframe
+        class="w-full h-full rounded-lg"
+        src="https://www.youtube.com/embed/FtoTnEsHdJc"
+        frameborder="0"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <!-- Description -->
+    <div class="prose prose-violet max-w-none mb-10">
+      <p>
+        <em>Scent of Sorrow</em> est un jeu narratif d’ambiance à la première personne, construit autour d’une exploration sensitive et émotionnelle.
+        Le joueur y traverse une maison marquée par le deuil, à travers une narration environnementale soutenue par un travail audio immersif.
+      </p>
+    </div>
+
+    <!-- Lien Itch.io -->
+    <p>
+      <a
+        href="https://raumel.itch.io/scent-of-sorrow"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-block px-4 py-2 bg-violet-600 text-white font-semibold rounded hover:bg-violet-700 transition"
+      >
+        🎮 Jouer sur Itch.io
+      </a>
+    </p>
+  </section>
+</Layout>

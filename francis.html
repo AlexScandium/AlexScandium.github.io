@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light" data-contrast="default" data-text="default">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="titleFrancis">Francis &amp; Co — Alexandre Raumel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css?v=31" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var dark =
+            stored === "dark" ||
+            (stored !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      (function () {
+        try {
+          if (
+            sessionStorage.getItem("page-transition") === "1" &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            !("onpagereveal" in window)
+          ) {
+            document.documentElement.classList.add("page-enter");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#contenu" data-i18n="skip">Aller au contenu</a>
+    <nav class="page-dots" data-page-dots aria-label="Sur cette page" hidden></nav>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="index.html">
+          <strong>Alexandre Raumel</strong>
+          <small data-i18n="brandRole">Gameplay programmer — Game feel, 3C & UX</small>
+        </a>
+        <nav class="nav" data-i18n-aria="navMain" aria-label="Principal">
+          <a href="projets.html" aria-current="page" data-i18n="navWork">Projets</a>
+          <a href="enseignement.html" data-i18n="navTeach">Enseignement</a>
+          <a href="about.html" data-i18n="navAbout">À propos</a>
+          <a href="index.html#contact" data-i18n="navContact">Contact</a>
+        </nav>
+        <div class="header-tools">
+          <button
+            type="button"
+            class="tool-btn"
+            data-lang-toggle
+            aria-expanded="false"
+            aria-controls="lang-panel"
+          >
+            FR
+          </button>
+          <button
+            type="button"
+            class="tool-btn"
+            data-prefs-toggle
+            aria-expanded="false"
+            aria-controls="prefs"
+            data-i18n="prefs"
+          >
+            Préférences
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="popover" id="lang-panel" data-lang-panel hidden>
+      <button type="button" class="tool-btn" data-lang-set="fr" aria-pressed="true">Français</button>
+      <button type="button" class="tool-btn" data-lang-set="en" aria-pressed="false">English</button>
+    </div>
+    <div class="popover prefs-popover" id="prefs" data-prefs hidden>
+      <button type="button" class="pref-toggle" data-theme-toggle aria-pressed="false">
+        <span class="pref-icon" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 3v2.2M12 18.8V21M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M3 12h2.2M18.8 12H21M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M16.5 13.2A6.4 6.4 0 0 1 10.8 4.8 7 7 0 1 0 19.2 14a6.3 6.3 0 0 1-2.7-.8Z" />
+          </svg>
+        </span>
+        <span data-theme-label data-i18n="themeDark">Sombre</span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="pref-toggle" data-contrast-toggle aria-pressed="false">
+        <span data-i18n="contrast">Contraste</span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="pref-toggle" data-text-toggle aria-pressed="false">
+        <span class="pref-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <text x="1" y="16" fill="currentColor" font-size="9" font-family="Atkinson Hyperlegible Next, sans-serif" font-weight="600">A</text>
+            <text x="11" y="18" fill="currentColor" font-size="14" font-family="Atkinson Hyperlegible Next, sans-serif" font-weight="600">A</text>
+          </svg>
+        </span>
+        <span data-i18n="text">Texte</span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
+    </div>
+    <main id="contenu" class="wrap page">
+      <a class="back-projects" href="projets.html" data-back>
+        <span aria-hidden="true">←</span>
+        <span data-i18n="back">Retour</span>
+      </a>
+      <p class="page-kicker" data-i18n="francisKicker">2021 · Unreal · PC · projet Isart Digital</p>
+      <h1 id="apercu" data-spot="Francis &amp; Co">Francis &amp; Co</h1>
+      <p class="meta" data-i18n="francisMeta">
+        Gameplay programmer · cohérence gamefeel avec Alexis Perrault · 3C van · éjection, caméra de
+        fight, pente · tools quêtes et dialogues · shaders et contrastes
+      </p>
+      <p class="lede" data-i18n="francisLede">Deux 3C, une grammaire.</p>
+
+      <figure class="fiche-hero">
+        <img
+          src="img/francis/wbglAZ.png"
+          alt="Visuel clé de Francis &amp; Co : logo graffiti et trois personnages adolescents."
+          data-i18n-alt="francisHeroAlt"
+          width="961"
+          height="300"
+        />
+      </figure>
+
+      <section class="fiche-media" id="extrait" data-spot="Extrait" data-i18n-spot="ficheClip">
+        <h2 data-i18n="ficheClip">Extrait</h2>
+        <div class="video-embed">
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            poster="img/francis/extrait-poster.jpg"
+            aria-label="Extrait de gameplay de Francis &amp; Co"
+            data-i18n-aria="francisClipTitle"
+          >
+            <source src="video/francis.mp4" type="video/mp4" />
+            <a href="video/francis.mp4" data-i18n="watchVideo">Ouvrir la vidéo</a>
+          </video>
+        </div>
+        <p class="media-note">
+          <a href="video/francis.mp4" data-i18n="watchVideo">Ouvrir la vidéo</a>
+        </p>
+      </section>
+
+      <article class="fiche">
+        <section id="jeu" data-spot="Le jeu" data-i18n-spot="ficheGame">
+          <h2 data-i18n="ficheGame">Le jeu</h2>
+          <p data-i18n="francisGame">
+            Francis &amp; Co suit un groupe d’ados dans une San Francisco miniature. En exploration,
+            tu conduis le van en vue du dessus. En combat, vue 2D de profil, tour par tour : tu
+            choisis les tricks de deux skaters pour éjecter les autres hors écran.
+          </p>
+        </section>
+        <section id="probleme" data-spot="Le problème" data-i18n-spot="ficheProblem">
+          <h2 data-i18n="ficheProblem">Le problème</h2>
+          <p data-i18n="francisProblem">
+            Deux contrôles dans le même jeu. Le van est analogique, un jouet urbain. Le combat est
+            discret, tricks, pente qui avance. Chaque mode a son langage. Il fallait une grammaire
+            commune, lisible pour enfants et adultes : cartoon prononcé, qui joue avec les clichés
+            du genre.
+          </p>
+        </section>
+        <section id="decisions" data-spot="Décisions" data-i18n-spot="ficheDecisions">
+          <h2 data-i18n="ficheDecisions">Décisions</h2>
+          <ol>
+            <li>
+              <strong data-i18n="francisD1t">3C van.</strong><span data-i18n="francisD1"> En exploration, le van se conduit en vue du dessus dans une San Francisco miniature : un véhicule analogique, à l’échelle d’un jouet urbain. Caméra top-down, contrôle simple. Réglage nerveux, presque arcade, pour un jouet satisfaisant : accélération rapide, sprint possible, contrôle très proche d’une voiture télécommandée analogique.</span>
+            </li>
+            <li>
+              <strong data-i18n="francisD2t">Pont = cut d’arbitre.</strong><span data-i18n="francisD2"> Sélection des deux skaters, puis chargement, travelling sur la pente, FX, apparition de l’arbitre. La voix de l’arbitre aide à l’immersion, comme au lancement d’un match de sport. Les deux 3C restent deux langages. La continuité passe par la validation d’input, la palette, le ton skaters. Le shake répond à l’impact du skate.</span>
+            </li>
+            <li>
+              <strong data-i18n="francisD3t">Feel du combat.</strong><span data-i18n="francisD3"> Éjection hors écran, caméra de fight, réglage de la pente. La manche a un corps, même au tour par tour.</span>
+            </li>
+          </ol>
+        </section>
+        <section id="missions" data-spot="Ce que j’ai fait" data-i18n-spot="ficheDid">
+          <h2 data-i18n="ficheDid">Ce que j’ai fait</h2>
+          <p data-i18n="francisDid">
+            Contrôle du van. Cohérence feel avec Alexis Perrault. Combat : éjection, caméra, pente,
+            shake lié à l’impact du skate. Tools de quêtes modulables et de dialogues. Shaders et
+            contrastes sur tout le jeu, surtout pour lire la ville en top-down.
+          </p>
+          <p data-i18n="francisTools">
+            Les tools de quêtes et de dialogues servaient aux game designers et aux gameplay
+            programmers, pour produire les quêtes et les dialogues.
+          </p>
+          <p data-i18n="francisToolsAll">
+            Toutes les quêtes et tous les dialogues du jeu ont été produits avec ces tools.
+          </p>
+        </section>
+        <section id="equipe" data-spot="Ce que je n’ai pas fait seul" data-i18n-spot="ficheTeam">
+          <h2 data-i18n="ficheTeam">Ce que je n’ai pas fait seul</h2>
+          <p data-i18n="francisTeam">
+            La structure de manche et le choix des tricks. Cohérence feel partagée avec Alexis
+            Perrault. Art, son, le reste : l’équipe.
+          </p>
+        </section>
+        <section id="accessibilite" data-spot="UX / accessibilité" data-i18n-spot="ficheA11y">
+          <h2 data-i18n="ficheA11y">UX / accessibilité</h2>
+          <p data-i18n="francisA11y">
+            Shaders et contrastes pour la lisibilité, surtout en top-down. Le combat 2D de profil
+            avait un autre contrat de lecture. La page itch tague le jeu color-blind friendly.
+          </p>
+        </section>
+        <details class="tech">
+          <summary data-i18n="ficheTech">Technique</summary>
+          <p data-i18n="francisTech">
+            Unreal · 3C véhicule · caméra de fight · shake d’impact · tools quêtes / dialogues ·
+            shaders et contrastes.
+          </p>
+        </details>
+        <div class="fiche-actions">
+          <a class="btn btn-ghost" href="https://quentin-croizit.itch.io/francis-and-co" data-i18n="playItch">Jouer (itch.io)</a>
+          <a class="back-projects" href="projets.html" data-back>
+            <span aria-hidden="true">←</span>
+            <span data-i18n="back">Retour</span>
+          </a>
+        </div>
+      </article>
+
+      <section class="fiche-media fiche-media-end" id="captures" data-spot="Captures" data-i18n-spot="ficheCaptures">
+        <h2 data-i18n="ficheCaptures">Captures</h2>
+        <div class="fiche-gallery">
+          <figure class="is-wide">
+            <img
+              src="img/francis/wbglAZ.png"
+              alt="Visuel clé de Francis &amp; Co : logo graffiti et trois personnages adolescents."
+              data-i18n-alt="francisAlt1"
+              width="961"
+              height="300"
+            />
+          </figure>
+          <figure>
+            <img
+              src="img/francis/g0YkMk.png"
+              alt="Francis &amp; Co : le van de l’équipe sur le Golden Gate Bridge, au coucher du soleil."
+              data-i18n-alt="francisAltVan"
+              width="1994"
+              height="1080"
+            />
+          </figure>
+          <figure>
+            <img
+              src="img/francis/2CWlFH.png"
+              alt="Vue du dessus : van dans un quartier de San Francisco, interface de quête Grand Battle."
+              data-i18n-alt="francisAlt2"
+              width="1778"
+              height="1000"
+            />
+          </figure>
+          <figure>
+            <img
+              src="img/francis/z5TIW5.png"
+              alt="Vue du dessus : van dans une rue de Chinatown, lanternes orange au-dessus du passage piéton."
+              data-i18n-alt="francisAlt3"
+              width="1920"
+              height="1080"
+            />
+          </figure>
+          <figure>
+            <img
+              src="img/francis/9LYgSC.png"
+              alt="Dialogue : Lisa salue le groupe, portraits des personnages et boutons Continuer / Passer."
+              data-i18n-alt="francisAlt4"
+              width="2560"
+              height="1440"
+            />
+          </figure>
+          <figure>
+            <img
+              src="img/francis/e708jv.png"
+              alt="Boutique Kathy’s Workshop : achat de vans miniatures, dont la Mistery Machine."
+              data-i18n-alt="francisAlt5"
+              width="1918"
+              height="1080"
+            />
+          </figure>
+          <figure>
+            <img
+              src="img/francis/AcJBto.png"
+              alt="Course de skate au tour par tour dans une descente, avec le Golden Gate en fond et la fiche Darkslide."
+              data-i18n-alt="francisAlt6"
+              width="1920"
+              height="1080"
+            />
+          </figure>
+          <figure>
+            <img
+              src="img/francis/Jwzaeh.png"
+              alt="Écran de victoire après une course de skate, portraits des deux personnages principaux."
+              data-i18n-alt="francisAlt7"
+              width="1920"
+              height="1080"
+            />
+          </figure>
+        </div>
+      </section>
+    </main>
+    <script src="js/main.js?v=21"></script>
+  </body>
+</html>

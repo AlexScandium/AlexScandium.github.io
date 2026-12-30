@@ -1,0 +1,28 @@
+---
+import '../styles/tailwind.css';
+const { children } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | Alex Scandium</title>
+  </head>
+  <body style="margin: 2rem; font-family: sans-serif;">
+    <header>
+      <h1>Alex Scandium</h1>
+      <nav>
+        <a href="/">Accueil</a> |
+        <a href="/projects">Projets</a> |
+        <a href="/contact">Contact</a>
+      </nav>
+      <hr />
+    </header>
+
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
